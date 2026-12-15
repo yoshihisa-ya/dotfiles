@@ -83,6 +83,11 @@ mode "resize" {
 }
 bindsym $mod+r mode "resize"
 
+mode passthrough {
+    bindsym $mod+Pause mode default
+}
+bindsym $mod+Pause mode passthrough
+
 bar {
     swaybar_command waybar
 }
