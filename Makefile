@@ -90,9 +90,6 @@ syncthing: ### Install syncthing
 .PHONY: terminal # For CLI Environment
 terminal: common mail rss terminal-packages ### Install packages For CLI environment
 	$(YAY_INSTALL) neovim
-	test -f ${HOME}/.local/share/nvim/site/autoload/plug.vim || \
-		curl -fLo ${HOME}/.local/share/nvim/site/autoload/plug.vim --create-dirs \
-		https://raw.githubusercontent.com/junegunn/vim-plug/master/plug.vim
 	test -d ${HOME}/.config || mkdir -m 755 ${HOME}/.config
 
 .PHONY: common
@@ -124,7 +121,7 @@ qemu-base: ### Install qemu-base packages
 	$(YAY_INSTALL) qemu-base
 
 .PHONY: desktop # For GUI Environment
-desktop: terminal intel-gpu xorg fonts wm input-methods desktop-packages firefox libvirt snap-apps qemu-desktop ### Install desktop packages For GUI environment
+desktop: terminal intel-gpu xorg fonts mpd input-methods desktop-packages firefox libvirt snap-apps qemu-desktop ### Install desktop packages For GUI environment
 
 .PHONY: intel-gpu
 intel-gpu: ### Install intel iGPU tools
@@ -138,20 +135,6 @@ xorg: ### Install X Window System
 .PHONY: fonts
 fonts: ### Install fonts
 	$(YAY_INSTALL) ttf-ricty xorg-mkfontscale ttf-monapo ttf-vlgothic otf-ipafont otf-ipaexfont otf-ipamjfont ttf-dejavu ttf-sazanami ttf-hanazono
-
-.PHONY: wm
-wm: mpd ### Install Window Manager
-	$(YAY_INSTALL) network-manager-applet i3-wm i3lock xautolock rofi papirus-icon-theme picom feh polybar siji-ng playerctl
-	# i3
-	test -d ${HOME}/.config/i3 || mkdir -m 750 ${HOME}/.config/i3
-	ln -sfnv $(abspath config/i3/config) ${HOME}/.config/i3/config
-	# polybar
-	ln -sfnv $(abspath config/polybar) ${HOME}/.config/polybar
-	### TODO: multiple monitor setting
-	### TODO: suspend lock setting
-	# rofi
-	test -d ${HOME}/.config/rofi || mkdir -m 755 ${HOME}/.config/rofi
-	ln -sfnv $(abspath config/rofi/config.rasi) ${HOME}/.config/rofi/config.rasi
 
 .PHONY: mpd
 mpd: ### Install mpd
