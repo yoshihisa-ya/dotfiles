@@ -14,5 +14,19 @@ dotfiles の管理には [chezmoi](https://www.chezmoi.io/) を利用してい�
 $ sh -c "$(curl -fsLS get.chezmoi.io)" -- init --apply yoshihisa-ya
 ```
 
+## git
+名前、メールアドレス、署名鍵はマシンごとに異なるため、リポジトリに含めていません。
+新しいマシンでは `~/.config/git/local` を作成してください。作成しないと commit 出来ません。
+
+```
+$ mkdir -p ~/.config/git
+$ git config --file ~/.config/git/local user.name "Your Name"
+$ git config --file ~/.config/git/local user.email "you@example.com"
+$ git config --file ~/.config/git/local user.signingkey "<GPG key ID>"
+```
+
+署名鍵の ID は `gpg --list-secret-keys --keyid-format=long` で確認できます。
+署名しないマシンでは、 `user.signingkey` の代わりに `commit.gpgsign` を `false` に設定してください。
+
 ## machine setup
 Arch Linux のセットアップ手順を Wiki に掲載しています。
