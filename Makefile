@@ -8,7 +8,11 @@ PACKAGE_LIST := ~/Sync/dotfiles/list/$(HOSTNAME)_packages.txt
 AUR_LIST     := ~/Sync/dotfiles/list/$(HOSTNAME)_aur.txt
 
 # chezmoi から移行済みのものだけを列挙する
-DOTFILES := .inputrc .config/tmux/tmux.conf .config/vim/vimrc
+DOTFILES := \
+	.inputrc \
+	.config/tmux/tmux.conf \
+	.config/vim/vimrc \
+	.config/wofi/config
 
 YAY_INSTALL := yay -S --needed --noconfirm
 
