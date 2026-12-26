@@ -94,8 +94,6 @@ terminal: common mail rss terminal-packages ### Install packages For CLI environ
 		curl -fLo ${HOME}/.local/share/nvim/site/autoload/plug.vim --create-dirs \
 		https://raw.githubusercontent.com/junegunn/vim-plug/master/plug.vim
 	test -d ${HOME}/.config || mkdir -m 755 ${HOME}/.config
-	test -d ${HOME}/.config/nvim || mkdir -m 750 ${HOME}/.config/nvim
-	ln -sfnv $(abspath config/nvim/init.vim) ${HOME}/.config/nvim/init.vim
 
 .PHONY: common
 common:
@@ -160,7 +158,6 @@ mpd: ### Install mpd
 	$(YAY_INSTALL) mpd mpc
 	test -d ${HOME}/.config/mpd || mkdir -m 755 ${HOME}/.config/mpd
 	test -d ${HOME}/.config/mpd/playlists || mkdir -m 755 ${HOME}/.config/mpd/playlists
-	ln -sfnv $(abspath config/mpd/mpd.conf) ${HOME}/.config/mpd/mpd.conf
 
 .PHONY: input-methods
 input-methods: ### Install Input Method
