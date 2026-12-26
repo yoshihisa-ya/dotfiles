@@ -28,5 +28,14 @@ $ git config --file ~/.config/git/local user.signingkey "<GPG key ID>"
 署名鍵の ID は `gpg --list-secret-keys --keyid-format=long` で確認できます。
 署名しないマシンでは、 `user.signingkey` の代わりに `commit.gpgsign` を `false` に設定してください。
 
+## ssh
+gpg-agent を ssh-agent として利用しています。鍵はマシンごとに異なるため、 `~/.gnupg/sshcontrol` はリポジトリに含めていません。
+新しいマシンでは、認証に使う鍵の keygrip を登録してください。
+
+```
+$ gpg --list-secret-keys --with-keygrip
+$ echo "<keygrip>" >> ~/.gnupg/sshcontrol
+```
+
 ## machine setup
 Arch Linux のセットアップ手順を Wiki に掲載しています。

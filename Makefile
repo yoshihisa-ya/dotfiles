@@ -11,6 +11,7 @@ AUR_LIST     := ~/Sync/dotfiles/list/$(HOSTNAME)_aur.txt
 DOTFILES := \
 	.bash_profile \
 	.bashrc \
+	.gnupg/gpg-agent.conf \
 	.inputrc \
 	.procmailrc \
 	.ssh/config \
@@ -73,7 +74,7 @@ pre: yay syncthing ### Pre Deploy Arch Linux
 
 .PHONY: dotfiles
 dotfiles: ### Install dotfiles
-	@mkdir -p -m 700 $(HOME)/.ssh
+	@mkdir -p -m 700 $(HOME)/.gnupg $(HOME)/.ssh
 	@mkdir -p $(sort $(dir $(addprefix $(HOME)/, $(DOTFILES))))
 	@$(foreach dotfile, $(DOTFILES), ln -sfnvT $(abspath $(dotfile)) $(HOME)/$(dotfile);)
 	test -d ${HOME}/.obj || mkdir -m 755 ${HOME}/.obj
