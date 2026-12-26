@@ -2,7 +2,7 @@
     "layer": "bottom",
     "position": "top",
     "output": "!HEADLESS-1",
-    "height": 35,
+    "height": 40,
     "spacing": 4,
     "modules-left": ["sway/workspaces", "sway/mode", "custom/media"],
     "modules-center": ["sway/window"],
