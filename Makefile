@@ -12,6 +12,8 @@ DOTFILES := \
 	.bash_profile \
 	.bashrc \
 	.inputrc \
+	.zprofile \
+	.zshrc \
 	.config/mpd/mpd.conf \
 	.config/mpv \
 	.config/nvim \
