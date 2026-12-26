@@ -12,6 +12,7 @@ DOTFILES := \
 	.bash_profile \
 	.bashrc \
 	.inputrc \
+	.procmailrc \
 	.zprofile \
 	.zshrc \
 	.config/mpd/mpd.conf \
