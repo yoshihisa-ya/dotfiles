@@ -15,6 +15,7 @@ DOTFILES := \
 	.procmailrc \
 	.zprofile \
 	.zshrc \
+	.config/gtk-3.0/settings.ini \
 	.config/mpd/mpd.conf \
 	.config/mpv \
 	.config/nvim \
