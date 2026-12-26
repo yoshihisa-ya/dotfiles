@@ -18,6 +18,7 @@ DOTFILES := \
 	.config/mpd/mpd.conf \
 	.config/mpv \
 	.config/nvim \
+	.config/ranger \
 	.config/sway \
 	.config/tmux \
 	.config/vim \
