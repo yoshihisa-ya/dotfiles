@@ -25,7 +25,9 @@ DOTFILES := \
 	.config/vim \
 	.config/waybar \
 	.config/wezterm \
-	.config/wofi
+	.config/wofi \
+	bin/rsync-libvirt-images \
+	bin/srpm-get
 
 YAY_INSTALL := yay -S --needed --noconfirm
 
