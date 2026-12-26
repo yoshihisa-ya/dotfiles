@@ -10,15 +10,13 @@ AUR_LIST     := ~/Sync/dotfiles/list/$(HOSTNAME)_aur.txt
 # chezmoi から移行済みのものだけを列挙する
 DOTFILES := \
 	.inputrc \
-	.config/mpv/mpv.conf \
-	.config/sway/config \
-	.config/sway/config.d/desktop.conf \
-	.config/tmux/tmux.conf \
-	.config/vim/vimrc \
-	.config/waybar/config \
-	.config/waybar/style.css \
-	.config/wezterm/wezterm.lua \
-	.config/wofi/config
+	.config/mpv \
+	.config/sway \
+	.config/tmux \
+	.config/vim \
+	.config/waybar \
+	.config/wezterm \
+	.config/wofi
 
 YAY_INSTALL := yay -S --needed --noconfirm
 
@@ -61,7 +59,7 @@ pre: yay syncthing ### Pre Deploy Arch Linux
 .PHONY: dotfiles
 dotfiles: ### Install dotfiles
 	@mkdir -p $(sort $(dir $(addprefix $(HOME)/, $(DOTFILES))))
-	@$(foreach dotfile, $(DOTFILES), ln -sfnv $(abspath $(dotfile)) $(HOME)/$(dotfile);)
+	@$(foreach dotfile, $(DOTFILES), ln -sfnvT $(abspath $(dotfile)) $(HOME)/$(dotfile);)
 	test -d ${HOME}/.obj || mkdir -m 755 ${HOME}/.obj
 
 .PHONY: list
