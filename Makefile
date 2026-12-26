@@ -13,6 +13,8 @@ DOTFILES := \
 	.config/mpv/mpv.conf \
 	.config/tmux/tmux.conf \
 	.config/vim/vimrc \
+	.config/waybar/config \
+	.config/waybar/style.css \
 	.config/wezterm/wezterm.lua \
 	.config/wofi/config
 
