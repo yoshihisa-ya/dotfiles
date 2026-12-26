@@ -1,9 +1,8 @@
-[user]
-	email = {{ .email }}
-	name = {{ .name }}
-	signingkey = {{ .git_gpgsign }}
+# user.name, user.email, user.signingkey はマシンごとに ~/.config/git/local に書く
+[include]
+	path = ~/.config/git/local
 [ghq]
-	root = /home/{{ .chezmoi.username }}/dev/src
+	root = ~/dev/src
 [pager]
 	branch = cat
 [commit]
