@@ -1,4 +1,5 @@
 README.md
+Makefile
 {{- if (or (ne .role "desktop") (ne .chezmoi.os "linux") (eq .is_work true)) }}
 .config/mpd/
 {{- end}}
