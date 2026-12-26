@@ -11,6 +11,8 @@ AUR_LIST     := ~/Sync/dotfiles/list/$(HOSTNAME)_aur.txt
 DOTFILES := \
 	.inputrc \
 	.config/mpv/mpv.conf \
+	.config/sway/config \
+	.config/sway/config.d/desktop.conf \
 	.config/tmux/tmux.conf \
 	.config/vim/vimrc \
 	.config/waybar/config \
