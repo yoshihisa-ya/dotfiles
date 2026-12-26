@@ -9,6 +9,8 @@ AUR_LIST     := ~/Sync/dotfiles/list/$(HOSTNAME)_aur.txt
 
 # chezmoi から移行済みのものだけを列挙する
 DOTFILES := \
+	.bash_profile \
+	.bashrc \
 	.inputrc \
 	.config/mpd/mpd.conf \
 	.config/mpv \
