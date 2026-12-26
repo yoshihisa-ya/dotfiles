@@ -12,6 +12,7 @@ DOTFILES := \
 	.inputrc \
 	.config/tmux/tmux.conf \
 	.config/vim/vimrc \
+	.config/wezterm/wezterm.lua \
 	.config/wofi/config
 
 YAY_INSTALL := yay -S --needed --noconfirm
