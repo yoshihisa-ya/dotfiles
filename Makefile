@@ -13,6 +13,7 @@ DOTFILES := \
 	.bashrc \
 	.inputrc \
 	.procmailrc \
+	.ssh/config \
 	.zprofile \
 	.zshrc \
 	.config/git/config \
@@ -72,6 +73,7 @@ pre: yay syncthing ### Pre Deploy Arch Linux
 
 .PHONY: dotfiles
 dotfiles: ### Install dotfiles
+	@mkdir -p -m 700 $(HOME)/.ssh
 	@mkdir -p $(sort $(dir $(addprefix $(HOME)/, $(DOTFILES))))
 	@$(foreach dotfile, $(DOTFILES), ln -sfnvT $(abspath $(dotfile)) $(HOME)/$(dotfile);)
 	test -d ${HOME}/.obj || mkdir -m 755 ${HOME}/.obj
