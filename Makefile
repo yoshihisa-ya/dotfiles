@@ -26,6 +26,8 @@ DOTFILES := \
 	.config/waybar \
 	.config/wezterm \
 	.config/wofi \
+	.local/bin/pve-spice \
+	.local/share/applications/pve-spice.desktop \
 	bin/rsync-libvirt-images \
 	bin/srpm-get
 
