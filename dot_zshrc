@@ -483,11 +483,6 @@ typeset -A _abbr_cmd=(
   gpush    'git push'
   nvim     'vi'
   vim      'vi'
-  chezmoiu 'chezmoi update'
-  chezmoia 'chezmoi apply'
-  chezmoid 'chezmoi diff'
-  chezmois 'chezmoi status'
-  chezmoic 'chezmoi git pull -- --autostash --rebase && chezmoi diff'
   yays     "yay -Slq | fzf --multi --preview 'yay -Si {1}' | xargs -ro yay -S"
   yayr     "yay -Qq | fzf --multi --preview 'yay -Qi {1}' | xargs -ro yay -Rns"
 )
