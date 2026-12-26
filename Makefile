@@ -10,6 +10,7 @@ AUR_LIST     := ~/Sync/dotfiles/list/$(HOSTNAME)_aur.txt
 # chezmoi から移行済みのものだけを列挙する
 DOTFILES := \
 	.inputrc \
+	.config/mpd/mpd.conf \
 	.config/mpv \
 	.config/nvim \
 	.config/sway \
