@@ -45,6 +45,18 @@ MAIL_FILES := $(addprefix $(HOME)/, .config/getmail/oldgmail .config/getmail/yam
 
 YAY_INSTALL := yay -S --needed --noconfirm
 
+# 全環境で同じ版を使う。更新時は版と SHA-256 を変え、 lazy-lock.json と一緒に commit する
+NVIM_VERSION              := 0.13.0
+NVIM_SHA256_x86_64        := c5729f72f4e1928b5a986237f6b9e0751471724734389c3d6110dab857a805a0
+NVIM_SHA256_arm64         := 2b7008f7f7dbf794b5d9e9a21422d629b4e46df98954b67eca1e0700c21f98b8
+TREE_SITTER_VERSION       := 0.27.3
+TREE_SITTER_SHA256_x86_64 := 7e2749220beb2aa6cfdde777b71539bd6dfbbcaf6ad5ecf5c2fe19eeeabb2c6e
+TREE_SITTER_SHA256_arm64  := e6f441fac912f570d5acb20102207d72ed7dd45ce4f14db6396e1a72efbbb1e5
+
+ARCH            := $(subst aarch64,arm64,$(shell uname -m))
+NVIM_DIR        := $(HOME)/.local/opt/nvim-$(NVIM_VERSION)
+TREE_SITTER_DIR := $(HOME)/.local/opt/tree-sitter-$(TREE_SITTER_VERSION)
+
 define SNAPPERBOOT
 [Trigger]
 Operation = Upgrade
@@ -115,6 +127,25 @@ syncthing: ### Install syncthing
 terminal: common mail rss terminal-packages ### Install packages For CLI environment
 	$(YAY_INSTALL) neovim
 	test -d ${HOME}/.config || mkdir -m 755 ${HOME}/.config
+
+.PHONY: nvim
+nvim: $(NVIM_DIR)/bin/nvim $(TREE_SITTER_DIR)/tree-sitter ### Install Neovim and tree-sitter-cli to ~/.local
+	@mkdir -p $(HOME)/.local/bin
+	ln -sfnvT $(NVIM_DIR)/bin/nvim $(HOME)/.local/bin/nvim
+	ln -sfnvT $(TREE_SITTER_DIR)/tree-sitter $(HOME)/.local/bin/tree-sitter
+
+$(NVIM_DIR)/bin/nvim:
+	rm -rf $(NVIM_DIR).tmp && mkdir -p $(NVIM_DIR).tmp
+	curl -fL -o $(NVIM_DIR).tar.gz https://github.com/neovim/neovim/releases/download/v$(NVIM_VERSION)/nvim-linux-$(ARCH).tar.gz
+	echo "$(NVIM_SHA256_$(ARCH))  $(NVIM_DIR).tar.gz" | sha256sum -c
+	tar xzf $(NVIM_DIR).tar.gz -C $(NVIM_DIR).tmp --strip-components=1
+	mv -T $(NVIM_DIR).tmp $(NVIM_DIR) && rm -f $(NVIM_DIR).tar.gz
+
+$(TREE_SITTER_DIR)/tree-sitter:
+	mkdir -p $(@D)
+	curl -fL -o $@.gz https://github.com/tree-sitter/tree-sitter/releases/download/v$(TREE_SITTER_VERSION)/tree-sitter-linux-$(subst x86_64,x64,$(ARCH)).gz
+	echo "$(TREE_SITTER_SHA256_$(ARCH))  $@.gz" | sha256sum -c
+	gunzip -c $@.gz > $@.tmp && chmod +x $@.tmp && mv $@.tmp $@ && rm -f $@.gz
 
 .PHONY: common
 common:

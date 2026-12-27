@@ -14,6 +14,18 @@ dotfiles の管理には [chezmoi](https://www.chezmoi.io/) を利用してい�
 $ sh -c "$(curl -fsLS get.chezmoi.io)" -- init --apply yoshihisa-ya
 ```
 
+## nvim
+全ての環境で同じ版を使うため、パッケージマネージャーではなく、公式の配布ファイルを `~/.local` に導入します。
+glibc 2.39 以上の環境が必要です。 `git`、`curl`、`tar`、C コンパイラは事前に導入してください。
+
+```
+$ make dotfiles nvim
+$ nvim --headless "+Lazy! restore" +qa
+```
+
+更新するときは、 `Makefile` の版と SHA-256 を変更して `make nvim` を実行し、動作を確認してから `lazy-lock.json` と一緒に commit してください。
+版を戻して `make nvim` を実行すると、前の版に戻ります。
+
 ## git
 名前、メールアドレス、署名鍵はマシンごとに異なるため、リポジトリに含めていません。
 新しいマシンでは `~/.config/git/local` を作成してください。作成しないと commit 出来ません。
