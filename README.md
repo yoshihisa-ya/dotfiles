@@ -3,27 +3,16 @@ My dotfiles.
 
 ## platform
 Arch Linux での利用を中心としています。
-自宅サーバや、職場の WSL2 環境で Debian bullseye を利用しているので、 Debian bullseye でもターミナルやエディタ関連は動作します。
-ごく一部の環境で FreeBSD を利用してるので、 FreeBSD でも動作する可能性が有ります。
-macOS 及び (WSL2を除く)Microsoft Windows は一切考慮しておらず、動作しません。
 
 ## install
-dotfiles の管理には [chezmoi](https://www.chezmoi.io/) を利用しています。
-
 ```
-$ sh -c "$(curl -fsLS get.chezmoi.io)" -- init --apply yoshihisa-ya
-```
-
-## nvim
-全ての環境で同じ版を使うため、パッケージマネージャーではなく、公式の配布ファイルを `~/.local` に導入します。
-glibc 2.39 以上の環境が必要です。 `git`、`curl`、`tar`、C コンパイラは事前に導入してください。
-
-```
+$ git clone https://github.com/yoshihisa-ya/dotfiles ~/dev/src/github.com/yoshihisa-ya/dotfiles
+$ cd ~/dev/src/github.com/yoshihisa-ya/dotfiles
 $ make dotfiles nvim
+$ make ghq # Arch Linux と macOS では不要
 $ nvim --headless "+Lazy! restore" +qa
 ```
-
-更新するときは、 `Makefile` の版と SHA-256 を変更して `make nvim` を実行し、動作を確認してから `lazy-lock.json` と一緒に commit してください。
+nvim を更新するときは、 `Makefile` の版と SHA-256 を変更して `make nvim` を実行し、動作を確認してから `lazy-lock.json` と一緒に commit してください。
 版を戻して `make nvim` を実行すると、前の版に戻ります。
 
 ## git
