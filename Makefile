@@ -21,6 +21,10 @@ DOTFILES := \
 	.config/gtk-3.0/settings.ini \
 	.config/mpd/mpd.conf \
 	.config/mpv \
+	.config/mutt/mailcap \
+	.config/mutt/muttrc \
+	.config/mutt/oldgmail \
+	.config/mutt/signature \
 	.config/nvim \
 	.config/ranger \
 	.config/sway \
@@ -33,6 +37,11 @@ DOTFILES := \
 	.local/share/applications/pve-spice.desktop \
 	bin/rsync-libvirt-images \
 	bin/srpm-get
+
+# メールのアドレスとサーバー名 (Git 管理外。書き方は README を参照)
+-include config.mk
+MAIL_VARS  := MAIL_SERVER MAIL_ADDR OLDGMAIL_ADDR
+MAIL_FILES := $(addprefix $(HOME)/, .config/getmail/oldgmail .config/getmail/yamano .config/mutt/local)
 
 YAY_INSTALL := yay -S --needed --noconfirm
 
@@ -55,7 +64,7 @@ export SNAPPERBOOT
 .PHONY: help
 help: ### Help
 	@echo "Please use 'make <target>' where <target> is one of"
-	@grep -E '^[a-zA-Z_-]+:.*?### .*$$' $(MAKEFILE_LIST) \
+	@grep -hE '^[a-zA-Z_-]+:.*?### .*$$' $(MAKEFILE_LIST) \
 		| sort \
 		| awk 'BEGIN {FS = ":.*?### "}; {printf "  \033[1;34m%-15s\033[0m-- %s\n", $$1, $$2}'
 	@echo ""
@@ -118,6 +127,13 @@ common:
 .PHONY: mail
 mail: ### Install mail client
 	$(YAY_INSTALL) isync getmail6 neomutt notmuch procmail
+
+.PHONY: mail-config
+mail-config: $(MAIL_FILES) ### Generate mail config from config.mk
+
+$(MAIL_FILES): $(HOME)/%: %.in config.mk
+	@mkdir -p -m 700 $(@D)
+	umask 077; sed $(foreach v, $(MAIL_VARS), -e 's|@$(v)@|$(or $(strip $($(v))),$(error $(v) が config.mk にありません))|g') $< > $@.tmp && mv -f $@.tmp $@
 
 .PHONY: rss
 rss: ### Install rss client

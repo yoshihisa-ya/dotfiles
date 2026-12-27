@@ -1,9 +1,9 @@
 [retriever]
 type = SimplePOP3SSLRetriever
 server = pop.gmail.com
-username = {{ (bitwarden "item" "mail/oldgmail").login.username }}
+username = @OLDGMAIL_ADDR@
 port = 995
-password = {{ (bitwarden "item" "mail/oldgmail").login.password }}
+password_command = ("pass", "show", "mail/oldgmail")
 
 [destination]
 type = Maildir

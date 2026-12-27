@@ -1,0 +1,13 @@
+[retriever]
+type = SimplePOP3SSLRetriever
+server = @MAIL_SERVER@
+username = @MAIL_ADDR@
+port = 995
+password_command = ("pass", "show", "mail/yamano")
+
+[destination]
+type = MDA_external
+path = /usr/bin/procmail
+
+[options]
+delete = true

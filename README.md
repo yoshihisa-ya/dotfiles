@@ -37,5 +37,24 @@ $ gpg --list-secret-keys --with-keygrip
 $ echo "<keygrip>" >> ~/.gnupg/sshcontrol
 ```
 
+## mail
+メールアドレスとサーバー名は、 Git 管理外の `config.mk` に書き、 `make mail-config` で設定ファイルに埋め込みます。
+リポジトリ直下に、次の内容で `config.mk` を作成してください。
+
+```
+MAIL_SERVER   = pop.example.com
+MAIL_ADDR     = you@example.com
+OLDGMAIL_ADDR = you@gmail.com
+```
+
+パスワードは `config.mk` に書かず、 `pass` に登録します。 getmail が実行時に取得します。
+
+```
+$ pass insert mail/yamano
+$ pass insert mail/oldgmail
+$ make dotfiles mail-config
+$ getmail --rcfile yamano
+```
+
 ## machine setup
 Arch Linux のセットアップ手順を Wiki に掲載しています。
