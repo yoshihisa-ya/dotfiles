@@ -1,8 +1,12 @@
 local wezterm = require 'wezterm';
 local act = wezterm.action
 
+-- 英数字は WezTerm 同梱の JetBrains Mono、日本語は OS ごとの標準的なフォントを使う
+local is_windows = wezterm.target_triple:find('windows') ~= nil
+local japanese_font = is_windows and 'BIZ UDGothic' or 'Noto Sans Mono CJK JP'
+
 return {
-  font = wezterm.font("HackGen35 Console NF", {weight="Regular", stretch="Normal", style="Normal"}),
+  font = wezterm.font_with_fallback({ 'JetBrains Mono', japanese_font }),
   use_ime = true,
   -- disable_default_key_bindings = true,
   leader = { key = 't', mods = 'CTRL', timeout_milliseconds = 1000 },

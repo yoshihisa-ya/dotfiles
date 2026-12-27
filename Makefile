@@ -165,7 +165,8 @@ xorg: ### Install X Window System
 
 .PHONY: fonts
 fonts: ### Install fonts
-	$(YAY_INSTALL) ttf-ricty xorg-mkfontscale ttf-monapo ttf-vlgothic otf-ipafont otf-ipaexfont otf-ipamjfont ttf-dejavu ttf-sazanami ttf-hanazono
+	$(YAY_INSTALL) noto-fonts noto-fonts-cjk noto-fonts-emoji ttf-jetbrains-mono ttf-roboto-mono-nerd ttf-nerd-fonts-symbols-mono \
+		xorg-mkfontscale ttf-vlgothic otf-ipafont otf-ipaexfont otf-ipamjfont ttf-dejavu ttf-sazanami
 
 .PHONY: mpd
 mpd: ### Install mpd
