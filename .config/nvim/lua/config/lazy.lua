@@ -26,6 +26,7 @@ require("lazy").setup({
   },
   {
     "nvim-lualine/lualine.nvim",
+    event = "VeryLazy",
     dependencies = {
       "nvim-tree/nvim-web-devicons",
     },
@@ -89,6 +90,7 @@ require("lazy").setup({
   },
   {
     "nvim-treesitter/nvim-treesitter-context",
+    event = { "BufReadPre", "BufNewFile" },
     config = function()
       require("treesitter-context").setup({
         enable = true,
@@ -105,6 +107,7 @@ require("lazy").setup({
   },
   {
     "nvim-telescope/telescope.nvim",
+    event = "VeryLazy",
     dependencies = {
       "nvim-lua/plenary.nvim",
       { "nvim-telescope/telescope-fzf-native.nvim", build = "make" },
@@ -149,6 +152,7 @@ require("lazy").setup({
   },
   {
     "akinsho/toggleterm.nvim",
+    event = "VeryLazy",
     config = true,
     opts = {
       open_mapping = [[<c-\>]],
@@ -157,6 +161,7 @@ require("lazy").setup({
   },
   {
     "akinsho/bufferline.nvim",
+    event = "VeryLazy",
     version = "*",
     dependencies = "nvim-tree/nvim-web-devicons",
     opts = {
@@ -171,6 +176,7 @@ require("lazy").setup({
   },
   {
     "lewis6991/gitsigns.nvim",
+    event = { "BufReadPre", "BufNewFile" },
     opts = {
       current_line_blame = false,
       current_line_blame_opts = {
@@ -201,6 +207,8 @@ require("lazy").setup({
   },
   {
     "mason-org/mason-lspconfig.nvim",
+    event = { "BufReadPre", "BufNewFile" },
+    cmd = { "Mason", "MasonInstall" },
     dependencies = {
       { "mason-org/mason.nvim", opts = {} },
       "neovim/nvim-lspconfig",
@@ -245,6 +253,7 @@ require("lazy").setup({
   },
   {
     "nvimtools/none-ls.nvim",
+    event = { "BufReadPre", "BufNewFile" },
     -- :MasonInstall shellcheck shfmt
     dependencies = {
       "nvim-lua/plenary.nvim",
@@ -276,6 +285,7 @@ require("lazy").setup({
   },
   {
     "saghen/blink.cmp",
+    event = { "BufReadPre", "BufNewFile", "InsertEnter", "CmdlineEnter" },
     version = "1.*",
 
     ---@module 'blink.cmp'
@@ -298,10 +308,12 @@ require("lazy").setup({
   },
   {
     "j-hui/fidget.nvim",
+    event = "VeryLazy",
     config = true,
   },
   {
     "lukas-reineke/indent-blankline.nvim",
+    event = { "BufReadPre", "BufNewFile" },
     main = "ibl",
     opts = {},
   },
@@ -316,10 +328,12 @@ require("lazy").setup({
   },
   {
     "windwp/nvim-autopairs",
+    event = "InsertEnter",
     config = true,
   },
   {
     "kevinhwang91/nvim-hlslens",
+    event = "VeryLazy",
     config = true,
   },
   { "vim-scripts/gtags.vim" },
