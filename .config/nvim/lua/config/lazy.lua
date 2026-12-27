@@ -206,46 +206,24 @@ require("lazy").setup({
       "neovim/nvim-lspconfig",
     },
     config = function()
-      local on_attach = function(client, bufnr)
-        local opts = { noremap = true, silent = true }
-        vim.api.nvim_buf_set_option(bufnr, "omnifunc", "v:lua.vim.lsp.omnifunc")
-
-        vim.api.nvim_set_keymap("n", "<space>e", "<cmd>lua vim.diagnostic.open_float()<CR>", opts)
-        vim.api.nvim_set_keymap("n", "[d", "<cmd>lua vim.diagnostic.goto_prev()<CR>", opts)
-        vim.api.nvim_set_keymap("n", "]d", "<cmd>lua vim.diagnostic.goto_next()<CR>", opts)
-        vim.api.nvim_set_keymap("n", "<space>q", "<cmd>lua vim.diagnostic.setloclist()<CR>", opts)
-        vim.api.nvim_buf_set_keymap(bufnr, "n", "gD", "<cmd>lua vim.lsp.buf.declaration()<CR>", opts)
-        vim.api.nvim_buf_set_keymap(bufnr, "n", "gd", "<cmd>lua vim.lsp.buf.definition()<CR>", opts)
-        vim.api.nvim_buf_set_keymap(bufnr, "n", "K", "<cmd>lua vim.lsp.buf.hover()<CR>", opts)
-        vim.api.nvim_buf_set_keymap(bufnr, "n", "gi", "<cmd>lua vim.lsp.buf.implementation()<CR>", opts)
-        vim.api.nvim_buf_set_keymap(bufnr, "n", "<C-k>", "<cmd>lua vim.lsp.buf.signature_help()<CR>", opts)
-        vim.api.nvim_buf_set_keymap(
-          bufnr,
-          "n",
-          "<space>wa",
-          "<cmd>lua vim.lsp.buf.add_workspace_folder()<CR>",
-          opts
-        )
-        vim.api.nvim_buf_set_keymap(
-          bufnr,
-          "n",
-          "<space>wr",
-          "<cmd>lua vim.lsp.buf.remove_workspace_folder()<CR>",
-          opts
-        )
-        vim.api.nvim_buf_set_keymap(
-          bufnr,
-          "n",
-          "<space>wl",
-          "<cmd>lua print(vim.inspect(vim.lsp.buf.list_workspace_folders()))<CR>",
-          opts
-        )
-        vim.api.nvim_buf_set_keymap(bufnr, "n", "<space>D", "<cmd>lua vim.lsp.buf.type_definition()<CR>", opts)
-        vim.api.nvim_buf_set_keymap(bufnr, "n", "<space>rn", "<cmd>lua vim.lsp.buf.rename()<CR>", opts)
-        vim.api.nvim_buf_set_keymap(bufnr, "n", "<space>ca", "<cmd>lua vim.lsp.buf.code_action()<CR>", opts)
-        vim.api.nvim_buf_set_keymap(bufnr, "n", "gr", "<cmd>lua vim.lsp.buf.references()<CR>", opts)
-        vim.api.nvim_buf_set_keymap(bufnr, "n", "<space>f", "<cmd>lua vim.lsp.buf.formatting()<CR>", opts)
-      end
+      -- K, [d, ]d, grr (参照) などは nvim 標準の割り当てを使う
+      vim.api.nvim_create_autocmd("LspAttach", {
+        callback = function(args)
+          local function map(key, fn)
+            vim.keymap.set("n", key, fn, { buffer = args.buf, silent = true })
+          end
+          map("gD", vim.lsp.buf.declaration)
+          map("gd", vim.lsp.buf.definition)
+          map("gi", vim.lsp.buf.implementation)
+          map("<C-k>", vim.lsp.buf.signature_help)
+          map("<space>D", vim.lsp.buf.type_definition)
+          map("<space>rn", vim.lsp.buf.rename)
+          map("<space>ca", vim.lsp.buf.code_action)
+          map("<space>f", vim.lsp.buf.format)
+          map("<space>e", vim.diagnostic.open_float)
+          map("<space>q", vim.diagnostic.setloclist)
+        end,
+      })
       require("mason-lspconfig").setup({
         ensure_installed = {
           "awk_ls",
@@ -262,14 +240,6 @@ require("lazy").setup({
           "marksman",
           "esbonio",
         },
-      })
-      require("mason-lspconfig").setup({
-        function(server_name)
-          require("lspconfig")[server_name].setup({
-            on_attach = on_attach,
-            capabilities = require("blink.cmp").get_lsp_capabilities(),
-          })
-        end,
       })
     end,
   },
