@@ -6,11 +6,6 @@ OS="$(uname)"
 # . $HOME/.asdf/asdf.sh
 # fpath=(${ASDF_DIR}/completions $fpath)
 
-if [ -d "$HOME/.deno/bin" ]; then
-  export DENO_INSTALL="$HOME/.deno"
-  export PATH="$DENO_INSTALL/bin:$PATH"
-fi
-
 export PAGER=less
 export EDITOR=nvim
 export LESS='-g -i -M -R -W -x2 -S'

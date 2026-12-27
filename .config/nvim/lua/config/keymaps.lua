@@ -7,6 +7,3 @@ map("n", "n", "nzz")
 map("n", "N", "Nzz")
 map("n", "ZZ", "<Nop>")
 map("n", "<ESC><ESC>", "<cmd>nohlsearch<CR>")
-
-map("i", "<C-j>", "<Plug>(skkeleton-enable)", { remap = true })
-map("c", "<C-j>", "<Plug>(skkeleton-enable)", { remap = true })

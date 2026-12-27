@@ -332,16 +332,6 @@ require("lazy").setup({
     opts = {},
   },
   {
-    "vim-skk/skkeleton",
-    dependencies = "vim-denops/denops.vim",
-    config = function()
-      vim.fn["skkeleton#config"]({
-        globalDictionaries = { "/usr/share/skk/SKK-JISYO.L" },
-      })
-      vim.fn["skkeleton#initialize"]()
-    end,
-  },
-  {
     "danymat/neogen",
     dependencies = "nvim-treesitter/nvim-treesitter",
     config = true,
