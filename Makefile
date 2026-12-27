@@ -64,11 +64,16 @@ TREE_SITTER_VERSION             := 0.27.3
 TREE_SITTER_SHA256_linux-x86_64 := 7e2749220beb2aa6cfdde777b71539bd6dfbbcaf6ad5ecf5c2fe19eeeabb2c6e
 TREE_SITTER_SHA256_linux-arm64  := e6f441fac912f570d5acb20102207d72ed7dd45ce4f14db6396e1a72efbbb1e5
 TREE_SITTER_SHA256_macos-arm64  := 81bf1414c73c7256cf30bf4c82a9f962b1aee49fa610ff540c5459d02fffba28
+GHQ_VERSION                     := 1.12.0
+GHQ_SHA256_linux-x86_64         := 160e4430014f67eceea4aa899e9dcd8c09e3944d90902ed96fd6cac916f8aad6
+GHQ_SHA256_linux-arm64          := 3108a4d8a06c968bd669897a1c3d17c6af70afe015c72b982cc8f227b9c4e8e1
 
 PLATFORM        := $(if $(filter Darwin,$(OS)),macos,linux)-$(subst aarch64,arm64,$(shell uname -m))
 SHA256SUM       := $(if $(filter Darwin,$(OS)),shasum -a 256,sha256sum)
 NVIM_DIR        := $(HOME)/.local/opt/nvim-$(NVIM_VERSION)
 TREE_SITTER_DIR := $(HOME)/.local/opt/tree-sitter-$(TREE_SITTER_VERSION)
+GHQ_DIR         := $(HOME)/.local/opt/ghq-$(GHQ_VERSION)
+GHQ_NAME        := ghq_$(subst -,_,$(subst x86_64,amd64,$(PLATFORM)))
 
 define SNAPPERBOOT
 [Trigger]
@@ -162,6 +167,17 @@ $(TREE_SITTER_DIR)/tree-sitter:
 	curl -fL -o $@.gz https://github.com/tree-sitter/tree-sitter/releases/download/v$(TREE_SITTER_VERSION)/tree-sitter-$(subst x86_64,x64,$(PLATFORM)).gz
 	echo "$(or $(TREE_SITTER_SHA256_$(PLATFORM)),$(error unsupported platform: $(PLATFORM)))  $@.gz" | $(SHA256SUM) -c -
 	gunzip -c $@.gz > $@.tmp && chmod +x $@.tmp && mv $@.tmp $@ && rm -f $@.gz
+
+.PHONY: ghq
+ghq: $(GHQ_DIR)/ghq ### Install ghq to ~/.local (Linux)
+	@mkdir -p $(HOME)/.local/bin
+	@$(call link,$(GHQ_DIR)/ghq,$(HOME)/.local/bin/ghq)
+
+$(GHQ_DIR)/ghq:
+	mkdir -p $(@D)
+	curl -fL -o $@.zip https://github.com/x-motemen/ghq/releases/download/v$(GHQ_VERSION)/$(GHQ_NAME).zip
+	echo "$(or $(GHQ_SHA256_$(PLATFORM)),$(error unsupported platform: $(PLATFORM)))  $@.zip" | $(SHA256SUM) -c -
+	unzip -p $@.zip $(GHQ_NAME)/ghq > $@.tmp && chmod +x $@.tmp && mv $@.tmp $@ && rm -f $@.zip
 
 .PHONY: common
 common:
