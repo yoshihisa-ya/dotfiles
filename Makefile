@@ -151,7 +151,6 @@ syncthing: ### Install syncthing
 
 .PHONY: terminal # For CLI Environment
 terminal: common mail rss terminal-packages ### Install packages For CLI environment
-	$(YAY_INSTALL) neovim
 	test -d ${HOME}/.config || mkdir -m 755 ${HOME}/.config
 
 .PHONY: nvim
