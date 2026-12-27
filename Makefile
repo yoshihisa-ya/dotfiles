@@ -30,6 +30,7 @@ DOTFILES += \
 	.gnupg/gpg-agent.conf \
 	.inputrc \
 	.procmailrc \
+	.config/foot \
 	.config/gtk-3.0/settings.ini \
 	.config/mpd/mpd.conf \
 	.config/mutt/mailcap \
