@@ -1,0 +1,42 @@
+name: test-shell
+
+on:
+  push:
+    paths:
+      - .zshrc
+      - .zprofile
+      - .bashrc
+      - .bash_profile
+      - test/check-shell.sh
+      - test/*.Containerfile
+      - Makefile
+      - .github/workflows/test-shell.yml
+  workflow_dispatch:
+  schedule:
+    - cron: "0 22 * * 0" # 毎週月曜 7:00 (JST)
+
+permissions:
+  contents: read
+
+jobs:
+  linux:
+    runs-on: ubuntu-26.04
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        distro: [archlinux, debian, fedora, almalinux]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: make test-${{ matrix.distro }} TEST_SCRIPT=check-shell.sh
+
+  macos:
+    runs-on: macos-26
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: test/check-shell.sh

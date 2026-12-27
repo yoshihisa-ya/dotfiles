@@ -4,7 +4,8 @@ on:
   push:
     paths:
       - .config/nvim/**
-      - test/**
+      - test/check-nvim.sh
+      - test/*.Containerfile
       - Makefile
       - .github/workflows/test-nvim.yml
   workflow_dispatch:
