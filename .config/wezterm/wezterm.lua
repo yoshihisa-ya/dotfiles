@@ -2,8 +2,8 @@ local wezterm = require 'wezterm';
 local act = wezterm.action
 
 -- 英数字は WezTerm 同梱の JetBrains Mono、日本語は OS ごとの標準的なフォントを使う
-local is_windows = wezterm.target_triple:find('windows') ~= nil
-local japanese_font = is_windows and 'BIZ UDGothic' or 'Noto Sans Mono CJK JP'
+local is_mac = wezterm.target_triple:find('darwin') ~= nil
+local japanese_font = is_mac and 'Hiragino Sans' or 'Noto Sans Mono CJK JP'
 
 return {
   font = wezterm.font_with_fallback({ 'JetBrains Mono', japanese_font }),
