@@ -47,7 +47,7 @@ require("lazy").setup({
     branch = "main",
     lazy = false,
     config = function()
-      require("nvim-treesitter").install({
+      local task = require("nvim-treesitter").install({
         "c",
         "lua",
         "vim",
@@ -74,6 +74,10 @@ require("lazy").setup({
         "xml",
         "yaml",
       })
+      -- スクリプトからの起動では、導入が終わる前に終了しないように待つ
+      if #vim.api.nvim_list_uis() == 0 then
+        task:wait(300000) -- 最大 5 分
+      end
       -- main ブランチではハイライトが自動で有効にならないので、パーサーがある filetype で開始する
       vim.api.nvim_create_autocmd("FileType", {
         callback = function(args)
