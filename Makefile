@@ -2,10 +2,9 @@
 
 SHELL = bash
 
-HOSTNAME := $(shell hostname -f)
-
-PACKAGE_LIST := ~/Sync/dotfiles/list/$(HOSTNAME)_packages.txt
-AUR_LIST     := ~/Sync/dotfiles/list/$(HOSTNAME)_aur.txt
+# hostname が無い環境でも他のターゲットを使えるように、参照したときだけ実行する
+PACKAGE_LIST = ~/Sync/dotfiles/list/$(shell hostname -f)_packages.txt
+AUR_LIST     = ~/Sync/dotfiles/list/$(shell hostname -f)_aur.txt
 
 OS := $(shell uname -s)
 
@@ -75,6 +74,10 @@ NVIM_DIR        := $(HOME)/.local/opt/nvim-$(NVIM_VERSION)
 TREE_SITTER_DIR := $(HOME)/.local/opt/tree-sitter-$(TREE_SITTER_VERSION)
 GHQ_DIR         := $(HOME)/.local/opt/ghq-$(GHQ_VERSION)
 GHQ_NAME        := ghq_$(subst -,_,$(subst x86_64,amd64,$(PLATFORM)))
+
+# <ディストリビューション>-<バージョン> の形で書く。 archlinux はローリングリリースなのでバージョン無し
+TEST_IMAGES  := archlinux debian-13 fedora-45 almalinux-10
+TEST_TARGETS := $(addprefix test-, $(TEST_IMAGES))
 
 define SNAPPERBOOT
 [Trigger]
@@ -179,6 +182,22 @@ $(GHQ_DIR)/ghq:
 	curl -fL -o $@.zip https://github.com/x-motemen/ghq/releases/download/v$(GHQ_VERSION)/$(GHQ_NAME).zip
 	echo "$(or $(GHQ_SHA256_$(PLATFORM)),$(error unsupported platform: $(PLATFORM)))  $@.zip" | $(SHA256SUM) -c -
 	unzip -p $@.zip $(GHQ_NAME)/ghq > $@.tmp && chmod +x $@.tmp && mv $@.tmp $@ && rm -f $@.zip
+
+.PHONY: test test-debian test-fedora test-almalinux $(TEST_TARGETS)
+test: $(TEST_TARGETS) ### Test dotfiles in containers (podman)
+
+# バージョンを省くと、 TEST_IMAGES にある全てのバージョンを実行する
+test-debian: $(filter test-debian-%, $(TEST_TARGETS))
+test-fedora: $(filter test-fedora-%, $(TEST_TARGETS))
+test-almalinux: $(filter test-almalinux-%, $(TEST_TARGETS))
+
+# コミット前の変更も含めて渡す。 .git と config.mk は渡さない
+$(TEST_TARGETS): distro  = $(word 2, $(subst -, ,$@))
+$(TEST_TARGETS): version = $(word 3, $(subst -, ,$@))
+$(TEST_TARGETS):
+	podman build -t dotfiles-$@ $(if $(version),--build-arg VERSION=$(version)) -f test/$(distro).Containerfile test
+	git ls-files -z -co --exclude-standard | tar --null -T - -cf - \
+		| podman run --rm -i dotfiles-$@ bash -c 'mkdir dotfiles && tar xf - -C dotfiles && dotfiles/test/check.sh'
 
 .PHONY: common
 common:

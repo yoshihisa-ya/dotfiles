@@ -1,0 +1,8 @@
+ARG VERSION
+FROM docker.io/library/debian:${VERSION}
+RUN apt-get update \
+	&& apt-get install -y --no-install-recommends ca-certificates curl make unzip zsh \
+	&& rm -rf /var/lib/apt/lists/*
+RUN useradd -m tester
+USER tester
+WORKDIR /home/tester
