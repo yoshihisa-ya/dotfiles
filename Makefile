@@ -183,6 +183,18 @@ $(GHQ_DIR)/ghq:
 	echo "$(or $(GHQ_SHA256_$(PLATFORM)),$(error unsupported platform: $(PLATFORM)))  $@.zip" | $(SHA256SUM) -c -
 	unzip -p $@.zip $(GHQ_NAME)/ghq > $@.tmp && chmod +x $@.tmp && mv $@.tmp $@ && rm -f $@.zip
 
+# $(call check-update,リポジトリ,版): 新しい版があるか、最新版を取得できなければ rc=1 にする
+check-update = latest=$$(basename "$$(curl -fsS -o /dev/null -w '%{redirect_url}' https://github.com/$(1)/releases/latest)"); \
+	if [ "$$latest" = "v$(2)" ]; then echo "$(1): v$(2) (latest)"; else echo "$(1): v$(2) -> $${latest:-unknown}"; rc=1; fi
+
+.PHONY: check-updates
+check-updates: ### Check new releases of pinned tools
+	@rc=0; \
+	$(call check-update,neovim/neovim,$(NVIM_VERSION)); \
+	$(call check-update,tree-sitter/tree-sitter,$(TREE_SITTER_VERSION)); \
+	$(call check-update,x-motemen/ghq,$(GHQ_VERSION)); \
+	exit $$rc
+
 .PHONY: test test-nvim test-shell test-debian test-fedora test-almalinux $(TEST_TARGETS)
 test: $(TEST_TARGETS) ### Test dotfiles in containers (podman)
 
