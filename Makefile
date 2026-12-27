@@ -184,11 +184,14 @@ $(GHQ_DIR)/ghq:
 	echo "$(or $(GHQ_SHA256_$(PLATFORM)),$(error unsupported platform: $(PLATFORM)))  $@.zip" | $(SHA256SUM) -c -
 	unzip -p $@.zip $(GHQ_NAME)/ghq > $@.tmp && chmod +x $@.tmp && mv $@.tmp $@ && rm -f $@.zip
 
-.PHONY: test test-nvim test-debian test-fedora test-almalinux $(TEST_TARGETS)
+.PHONY: test test-nvim test-shell test-debian test-fedora test-almalinux $(TEST_TARGETS)
 test: $(TEST_TARGETS) ### Test dotfiles in containers (podman)
 
 test-nvim: ### Test Neovim config in containers (podman)
 	$(MAKE) test TEST_SCRIPT=check-nvim.sh
+
+test-shell: ### Test zsh and bash startup in containers (podman)
+	$(MAKE) test TEST_SCRIPT=check-shell.sh
 
 # バージョンを省くと、 TEST_IMAGES にある全てのバージョンを実行する
 test-debian: $(filter test-debian-%, $(TEST_TARGETS))
