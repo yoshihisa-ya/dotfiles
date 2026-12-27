@@ -1,7 +1,7 @@
 ARG VERSION
 FROM docker.io/library/debian:${VERSION}
 RUN apt-get update \
-	&& apt-get install -y --no-install-recommends ca-certificates curl make unzip zsh \
+	&& apt-get install -y --no-install-recommends ca-certificates curl git make openssh-client tmux unzip zsh \
 	&& rm -rf /var/lib/apt/lists/*
 RUN useradd -m tester
 USER tester
