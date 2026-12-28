@@ -15,6 +15,16 @@ $ nvim --headless "+Lazy! restore" +qa
 nvim を更新するときは、 `Makefile` の版と SHA-256 を変更して `make nvim` を実行し、動作を確認してから `lazy-lock.json` と一緒に commit してください。
 版を戻して `make nvim` を実行すると、前の版に戻ります。
 
+## Dev Container / GitHub Codespaces
+`install.sh` が、コンテナの作成時に CLI 用の設定と nvim を導入します。コンテナの外では実行できません。
+不足しているパッケージは、 Debian 系で `sudo` が使える場合だけ導入します。
+
+- Codespaces: [Settings > Codespaces](https://github.com/settings/codespaces) の「Automatically install dotfiles」で、このリポジトリを選択します。
+- VS Code: `dotfiles.repository` に `yoshihisa-ya/dotfiles` を設定します。
+- Dev Container CLI: `devcontainer up --workspace-folder . --dotfiles-repository https://github.com/yoshihisa-ya/dotfiles`
+
+コンテナには署名鍵や SSH 鍵が無いため、 git の設定から署名の強制と push 先の SSH への書き換えを除き、 gpg-agent の設定はリンクしません。
+
 ## git
 名前、メールアドレス、署名鍵はマシンごとに異なるため、リポジトリに含めていません。
 新しいマシンでは `~/.config/git/local` を作成してください。作成しないと commit 出来ません。

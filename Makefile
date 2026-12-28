@@ -15,19 +15,25 @@ DOTFILES := \
 	.ssh/config \
 	.zprofile \
 	.zshrc \
-	.config/git/config \
-	.config/mpv \
 	.config/nvim \
 	.config/ranger \
 	.config/tmux \
-	.config/vim \
+	.config/vim
+
+# コンテナ (install.sh が CONTAINER=1 を渡す) ではリンクしないもの
+ifndef CONTAINER
+DOTFILES += \
+	.config/git/config \
+	.config/mpv \
 	.config/wezterm
+endif
 
 # Linux だけでリンクするもの
 ifeq ($(OS),Linux)
+DOTFILES += .inputrc
+ifndef CONTAINER
 DOTFILES += \
 	.gnupg/gpg-agent.conf \
-	.inputrc \
 	.procmailrc \
 	.config/foot \
 	.config/gtk-3.0/settings.ini \
@@ -43,6 +49,7 @@ DOTFILES += \
 	.local/share/applications/pve-spice.desktop \
 	bin/rsync-libvirt-images \
 	bin/srpm-get
+endif
 endif
 
 # $(call link,リンク元,リンク先): macOS の ln には -T がないので、実ディレクトリの有無を先に調べる
@@ -78,6 +85,8 @@ GHQ_NAME        := ghq_$(subst -,_,$(subst x86_64,amd64,$(PLATFORM)))
 # <ディストリビューション>-<バージョン> の形で書く。 archlinux はローリングリリースなのでバージョン無し
 TEST_IMAGES  := archlinux debian-13 fedora-45 almalinux-10
 TEST_TARGETS := $(addprefix test-, $(TEST_IMAGES))
+# install.sh だけを検証するので、 make test には含めない
+INSTALL_TEST_TARGET := test-devcontainer-debian13
 TEST_SCRIPT  := check.sh
 
 define SNAPPERBOOT
@@ -195,7 +204,7 @@ check-updates: ### Check new releases of pinned tools
 	$(call check-update,x-motemen/ghq,$(GHQ_VERSION)); \
 	exit $$rc
 
-.PHONY: test test-nvim test-shell test-debian test-fedora test-almalinux $(TEST_TARGETS)
+.PHONY: test test-nvim test-shell test-install test-debian test-fedora test-almalinux $(TEST_TARGETS) $(INSTALL_TEST_TARGET)
 test: $(TEST_TARGETS) ### Test dotfiles in containers (podman)
 
 test-nvim: ### Test Neovim config in containers (podman)
@@ -204,15 +213,18 @@ test-nvim: ### Test Neovim config in containers (podman)
 test-shell: ### Test zsh and bash startup in containers (podman)
 	$(MAKE) test TEST_SCRIPT=check-shell.sh
 
+test-install: ### Test install.sh in Dev Container image (podman)
+	$(MAKE) $(INSTALL_TEST_TARGET) TEST_SCRIPT=check-install.sh
+
 # バージョンを省くと、 TEST_IMAGES にある全てのバージョンを実行する
 test-debian: $(filter test-debian-%, $(TEST_TARGETS))
 test-fedora: $(filter test-fedora-%, $(TEST_TARGETS))
 test-almalinux: $(filter test-almalinux-%, $(TEST_TARGETS))
 
 # コミット前の変更も含めて渡す。 .git と config.mk は渡さない
-$(TEST_TARGETS): distro  = $(word 2, $(subst -, ,$@))
-$(TEST_TARGETS): version = $(word 3, $(subst -, ,$@))
-$(TEST_TARGETS):
+$(TEST_TARGETS) $(INSTALL_TEST_TARGET): distro  = $(word 2, $(subst -, ,$@))
+$(TEST_TARGETS) $(INSTALL_TEST_TARGET): version = $(word 3, $(subst -, ,$@))
+$(TEST_TARGETS) $(INSTALL_TEST_TARGET):
 	podman build -t dotfiles-$@ $(if $(version),--build-arg VERSION=$(version)) -f test/$(distro).Containerfile test
 	git ls-files -z -co --exclude-standard | tar --null -T - -cf - \
 		| podman run --rm -i dotfiles-$@ bash -c 'mkdir dotfiles && tar xf - -C dotfiles && dotfiles/test/$(TEST_SCRIPT)'

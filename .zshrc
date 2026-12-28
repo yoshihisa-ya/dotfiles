@@ -30,7 +30,8 @@ export LESS_TERMCAP_us=$'\E[01;32m'
 if [ "$ID" = "arch" ] || [ "$ID" = "debian" ]; then
   # gpg-agent
   unset SSH_AGENT_PID
-  if command -v gpgconf >/dev/null && [ "${gnupg_SSH_AUTH_SOCK_by:-0}" -ne $$ ]; then
+  # ssh-agent として使う設定が無い環境 (コンテナなど) では、転送された agent をそのまま使う
+  if grep -qs '^enable-ssh-support' ~/.gnupg/gpg-agent.conf && command -v gpgconf >/dev/null && [ "${gnupg_SSH_AUTH_SOCK_by:-0}" -ne $$ ]; then
       export SSH_AUTH_SOCK="$(gpgconf --list-dirs agent-ssh-socket)"
   fi
 fi
