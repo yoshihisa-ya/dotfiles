@@ -16,12 +16,10 @@ test "$(getent passwd "$(id -un)" | cut -d: -f7)" = "$(command -v zsh)"
 PATH="$HOME/.local/bin:$PATH" nvim --headless +qa 2>&1 | tee "$log"
 if grep -E '^Error|nvim-treesitter/install' "$log"; then exit 1; fi
 
-# 鍵が無くても commit でき、 push 先が HTTPS のままであること
+# 鍵が無くても commit できること
 repo=$(mktemp -d)
 git -C "$repo" init -q
 git -C "$repo" -c user.name=tester -c user.email=tester@example.com commit -q --allow-empty -m test
-git -C "$repo" remote add origin https://github.com/example/example
-test "$(git -C "$repo" remote get-url --push origin)" = https://github.com/example/example
 test "$(git config push.default)" = current # 他の設定は残っていること
 
 # GUI と gpg-agent の設定が無いこと

@@ -36,14 +36,13 @@ fi
 
 make dotfiles nvim CONTAINER=1
 
-# 署名鍵と SSH 鍵が無いので、署名の強制と、 push 先を SSH にする書き換えを除く
+# 署名鍵が無いので、署名の強制を除く
 # リンクではなくコピーなので、リポジトリの設定は変わらない
 git_config="$HOME/.config/git/config"
 mkdir -p "$(dirname "$git_config")"
 rm -f "$git_config"
 cp .config/git/config "$git_config"
 git config --file "$git_config" --unset commit.gpgsign
-git config --file "$git_config" --unset 'url.git@github.com:.pushInsteadOf'
 
 if command -v zsh >/dev/null && can_root; then
 	"${sudo[@]}" usermod -s "$(command -v zsh)" "$(id -un)" || echo "cannot change the login shell" >&2

@@ -18,8 +18,6 @@
 	prompt = false
 [difftool "difftastic"]
 	cmd = difft "$LOCAL" "$REMOTE"
-[url "git@github.com:"]
-	pushInsteadOf = https://github.com/
 # user.name, user.email, user.signingkey はマシンごとに ~/.config/git/local に書く
 # ここより上の設定を local で上書きできるように、末尾に置く
 [include]

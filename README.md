@@ -23,7 +23,7 @@ nvim を更新するときは、 `Makefile` の版と SHA-256 を変更して `m
 - VS Code: `dotfiles.repository` に `yoshihisa-ya/dotfiles` を設定します。
 - Dev Container CLI: `devcontainer up --workspace-folder . --dotfiles-repository https://github.com/yoshihisa-ya/dotfiles`
 
-コンテナには署名鍵や SSH 鍵が無いため、 git の設定から署名の強制と push 先の SSH への書き換えを除き、 gpg-agent の設定はリンクしません。
+コンテナには署名鍵が無いため、 git の設定から署名の強制を除き、 gpg-agent の設定はリンクしません。
 
 ## git
 名前、メールアドレス、署名鍵はマシンごとに異なるため、リポジトリに含めていません。
@@ -38,6 +38,12 @@ $ git config --file ~/.config/git/local user.signingkey "<GPG key ID>"
 
 署名鍵の ID は `gpg --list-secret-keys --keyid-format=long` で確認できます。
 署名しないマシンでは、 `user.signingkey` の代わりに `commit.gpgsign` を `false` に設定してください。
+
+push には SSH を使います。 push するリポジトリは `ghq get -p` で clone するか、 HTTPS で clone した後に push 先を変更してください。
+
+```
+$ git remote set-url origin git@github.com:yoshihisa-ya/dotfiles
+```
 
 ## ssh
 gpg-agent を ssh-agent として利用しています。鍵はマシンごとに異なるため、 `~/.gnupg/sshcontrol` はリポジトリに含めていません。
